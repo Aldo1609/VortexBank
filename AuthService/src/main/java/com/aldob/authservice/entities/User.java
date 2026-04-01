@@ -1,6 +1,5 @@
 package com.aldob.authservice.entities;
 
-import com.aldob.authservice.repositories.UserRepository;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
