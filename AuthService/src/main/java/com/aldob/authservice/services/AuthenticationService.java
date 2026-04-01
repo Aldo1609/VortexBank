@@ -1,8 +1,8 @@
 package com.aldob.authservice.services;
 
 
-import com.aldob.authservice.dtos.LoginUserDto;
-import com.aldob.authservice.dtos.RegisterUserDto;
+import com.aldob.authservice.dtos.requests.LoginUserRequestDto;
+import com.aldob.authservice.dtos.requests.RegisterUserRequestDto;
 import com.aldob.authservice.dtos.UserCreatedEventDto;
 import com.aldob.authservice.dtos.responses.SignUpResponseDto;
 import com.aldob.authservice.entities.OutboxEvent;
@@ -35,7 +35,7 @@ public class AuthenticationService {
     private final OutboxRepository outboxRepository;
 
     @Transactional
-    public SignUpResponseDto signup(RegisterUserDto input) {
+    public SignUpResponseDto signup(RegisterUserRequestDto input) {
 
         if (userRepository.existsByEmail(input.getEmail())) {
             throw new EmailAlreadyExistsException(input.getEmail());
@@ -66,7 +66,7 @@ public class AuthenticationService {
         return usersMapper.toDTO(savedUser);
     }
 
-    public User authenticate(LoginUserDto input) {
+    public User authenticate(LoginUserRequestDto input) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         input.getEmail(),

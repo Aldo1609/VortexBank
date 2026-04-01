@@ -18,10 +18,10 @@ import java.util.UUID;
 @Slf4j
 public class OutboxPublisherService {
 
+    private static final String USER_CREATED_TOPIC = "user-created";
+
     private final OutboxRepository outboxRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
-
-    private static final String USER_CREATED_TOPIC = "user-created";
 
     @Scheduled(fixedRate = 5000)
     public void publishEvents() {

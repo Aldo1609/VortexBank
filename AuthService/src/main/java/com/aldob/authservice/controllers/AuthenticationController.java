@@ -1,8 +1,8 @@
 package com.aldob.authservice.controllers;
 
 
-import com.aldob.authservice.dtos.LoginUserDto;
-import com.aldob.authservice.dtos.RegisterUserDto;
+import com.aldob.authservice.dtos.requests.LoginUserRequestDto;
+import com.aldob.authservice.dtos.requests.RegisterUserRequestDto;
 import com.aldob.authservice.dtos.responses.LoginResponseDto;
 import com.aldob.authservice.dtos.responses.SignUpResponseDto;
 import com.aldob.authservice.entities.User;
@@ -25,16 +25,14 @@ public class AuthenticationController {
     private final AuthenticationService authenticationService;
     
     @PostMapping("/signup")
-    public ResponseEntity<SignUpResponseDto> register(@Valid @RequestBody RegisterUserDto registerUserDto) {
-
-        SignUpResponseDto signUpResponseDto = authenticationService.signup(registerUserDto);
+    public ResponseEntity<SignUpResponseDto> register(@Valid @RequestBody RegisterUserRequestDto registerUserRequestDto) {
+        SignUpResponseDto signUpResponseDto = authenticationService.signup(registerUserRequestDto);
         return ResponseEntity.ok(signUpResponseDto);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDto> authenticate(@Valid @RequestBody LoginUserDto loginUserDto) {
-
-        User authenticatedUser = authenticationService.authenticate(loginUserDto);
+    public ResponseEntity<LoginResponseDto> authenticate(@Valid @RequestBody LoginUserRequestDto loginUserRequestDto) {
+        User authenticatedUser = authenticationService.authenticate(loginUserRequestDto);
         String jwtToken = jwtService.generateToken(authenticatedUser);
         LoginResponseDto loginResponseDto = new LoginResponseDto(jwtToken, jwtService.getExpirationTime());
         return ResponseEntity.ok(loginResponseDto);
